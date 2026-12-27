@@ -893,8 +893,6 @@ function escapeHTML(value) {
 }
 
 // UPDATE MAP
-
-
 function updateMap() {
     victimMarkers.forEach(marker => map.removeLayer(marker));
     teamMarkers.forEach(marker => map.removeLayer(marker));
@@ -945,15 +943,15 @@ function updateMap() {
         teamMarkers.push(marker);
     });
 
-    const allMarkers = [...victimMarkers, ...teamMarkers];
+  const allMarkers = [...victimMarkers, ...teamMarkers];
 
-    if (allMarkers.length > 0) {
-        const bounds = L.featureGroup(allMarkers).getBounds();
-        map.fitBounds(bounds, {
-            padding: [40, 40],
-            maxZoom: 13
-        });
-    }
+if (allMarkers.length > 0) {
+    const bounds = L.featureGroup(allMarkers).getBounds();
+    map.fitBounds(bounds, {
+        padding: [40, 40],
+        maxZoom: 13
+    });
+}  
 }
 
 
