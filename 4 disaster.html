@@ -144,6 +144,19 @@ label{font-weight:bold}
 </div>
 <div class="box" style="margin-top:20px;padding:20px">
  <h3>Weather Information</h3><br>
+ <h3>Weather Information</h3><br>
+
+<label for="locationSelect">Select Location:</label>
+<select id="locationSelect" onchange="loadData()">
+    <option value="Chennai">Chennai</option>
+    <option value="Coimbatore" selected>Coimbatore</option>
+    <option value="Madurai">Madurai</option>
+    <option value="Tiruchirappalli">Trichy</option>
+    <option value="Salem">Salem</option>
+    <option value="Erode">Erode</option>
+    <option value="Vellore">Vellore</option>
+    <option value="Thoothukudi">Thoothukudi</option>
+</select>
  <p>📍 Location: <span id="location">Waiting...</span></p><br>
  <p>🌧 Rainfall: <span id="rain">--</span> mm</p><br>
  <p>🌡 Temperature: <span id="temp">--</span> °C</p><br>
@@ -326,7 +339,12 @@ document.getElementById("floodRisk").innerText=water===null?"No data":riskLevel(
 
 async function loadData() {
     try {
-        const response = await fetch(API_URL);
+        const selectedLocation =
+    document.getElementById("locationSelect").value;
+
+const response = await fetch(
+    `${API_URL}?location=${encodeURIComponent(selectedLocation)}`
+);
 
         if (!response.ok) {
             throw new Error("API error: " + response.status);
@@ -366,7 +384,12 @@ async function testConnection() {
     message.innerText = "Testing connection...";
 
     try {
-        const response = await fetch(API_URL);
+    const selectedLocation =
+    document.getElementById("locationSelect").value;
+
+const response = await fetch(
+    `${API_URL}?location=${encodeURIComponent(selectedLocation)}`
+);
         if (!response.ok) {
             throw new Error("HTTP " + response.status);
         }
