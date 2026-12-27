@@ -468,185 +468,184 @@
         <!-- SHELTERS -->
         <h2 class="section-title">🏠 Emergency Shelters</h2>
 
-        <section class="shelter-grid" id="shelterGrid">
 
-            <!-- SHELTER 1 -->
-            <div class="shelter-card" data-status="available">
+<section class="shelter-grid" id="shelterGrid">
 
-                <div class="shelter-header">
-                    <h3>Government Higher Secondary School</h3>
-                    <p>Coimbatore</p>
-                </div>
+    <!-- DEMO NOTICE -->
+    <div style="grid-column:1/-1; padding:12px; background:#fff3cd; border-radius:8px;">
+        <strong>DEMO DATA:</strong> இந்த ஊர்கள் மற்றும் வசதிகள் project demonstration-க்கான மாதிரித் தகவல்கள் மட்டுமே.
+    </div>
 
-                <div class="shelter-body">
-
-                    <div class="location">📍 Gandhipuram, Coimbatore</div>
-
-                    <span class="status available">AVAILABLE</span>
-
-                    <div class="capacity">
-                        <span>Capacity</span>
-                        <strong>350 / 500</strong>
-                    </div>
-
-                    <div class="progress">
-                        <div class="progress-bar" style="width:70%"></div>
-                    </div>
-
-                    <div class="resources">
-                        <div class="resource">💧 Water</div>
-                        <div class="resource">🍚 Food</div>
-                        <div class="resource">🩺 Medical</div>
-                        <div class="resource">⚡ Power</div>
-                    </div>
-
-                    <button class="view-btn"
-                        onclick="showDetails(
-                        'Government Higher Secondary School',
-                        'Gandhipuram, Coimbatore',
-                        '150 beds available',
-                        'Food, Water, Medical, Power',
-                        'Available'
-                        )">
-                        View Details
-                    </button>
-
-                </div>
+    <!-- CHENNAI -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Emergency Shelter</h3>
+            <p>Chennai</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 T. Nagar, Chennai</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>150 / 300</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:50%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
             </div>
+            <button class="view-btn" onclick="showDetails('Demo Emergency Shelter','T. Nagar, Chennai','150 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
 
-            <!-- SHELTER 2 -->
-            <div class="shelter-card" data-status="available">
-
-                <div class="shelter-header">
-                    <h3>Community Relief Centre</h3>
-                    <p>Coimbatore</p>
-                </div>
-
-                <div class="shelter-body">
-
-                    <div class="location">📍 RS Puram, Coimbatore</div>
-
-                    <span class="status available">AVAILABLE</span>
-
-                    <div class="capacity">
-                        <span>Capacity</span>
-                        <strong>220 / 400</strong>
-                    </div>
-
-                    <div class="progress">
-                        <div class="progress-bar" style="width:55%"></div>
-                    </div>
-
-                    <div class="resources">
-                        <div class="resource">💧 Water</div>
-                        <div class="resource">🍚 Food</div>
-                        <div class="resource">🩺 Medical</div>
-                        <div class="resource">📡 Internet</div>
-                    </div>
-
-                    <button class="view-btn"
-                        onclick="showDetails(
-                        'Community Relief Centre',
-                        'RS Puram, Coimbatore',
-                        '180 beds available',
-                        'Food, Water, Medical, Internet',
-                        'Available'
-                        )">
-                        View Details
-                    </button>
-
-                </div>
+    <!-- COIMBATORE -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Relief Centre</h3>
+            <p>Coimbatore</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Gandhipuram, Coimbatore</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>180 / 300</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:60%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
             </div>
+            <button class="view-btn" onclick="showDetails('Demo Relief Centre','Gandhipuram, Coimbatore','120 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
 
-            <!-- SHELTER 3 -->
-            <div class="shelter-card" data-status="limited">
-
-                <div class="shelter-header">
-                    <h3>Emergency Sports Complex</h3>
-                    <p>Coimbatore</p>
-                </div>
-
-                <div class="shelter-body">
-
-                    <div class="location">📍 Saibaba Colony</div>
-
-                    <span class="status limited">LIMITED SPACE</span>
-
-                    <div class="capacity">
-                        <span>Capacity</span>
-                        <strong>450 / 500</strong>
-                    </div>
-
-                    <div class="progress">
-                        <div class="progress-bar" style="width:90%"></div>
-                    </div>
-
-                    <div class="resources">
-                        <div class="resource">💧 Water</div>
-                        <div class="resource">🍚 Food</div>
-                        <div class="resource">🩺 Medical</div>
-                        <div class="resource">⚡ Power</div>
-                    </div>
-
-                    <button class="view-btn"
-                        onclick="showDetails(
-                        'Emergency Sports Complex',
-                        'Saibaba Colony',
-                        '50 beds available',
-                        'Food, Water, Medical, Power',
-                        'Limited'
-                        )">
-                        View Details
-                    </button>
-
-                </div>
+    <!-- MADURAI -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Relief Centre</h3>
+            <p>Madurai</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Anna Nagar, Madurai</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>100 / 200</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:50%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
             </div>
+            <button class="view-btn" onclick="showDetails('Demo Relief Centre','Anna Nagar, Madurai','100 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
 
-            <!-- SHELTER 4 -->
-            <div class="shelter-card" data-status="full">
-
-                <div class="shelter-header">
-                    <h3>Municipal Relief Hall</h3>
-                    <p>Coimbatore</p>
-                </div>
-
-                <div class="shelter-body">
-
-                    <div class="location">📍 Ukkadam</div>
-
-                    <span class="status full">FULL</span>
-
-                    <div class="capacity">
-                        <span>Capacity</span>
-                        <strong>300 / 300</strong>
-                    </div>
-
-                    <div class="progress">
-                        <div class="progress-bar" style="width:100%"></div>
-                    </div>
-
-                    <div class="resources">
-                        <div class="resource">💧 Water</div>
-                        <div class="resource">🍚 Food</div>
-                        <div class="resource">🩺 Medical</div>
-                        <div class="resource">⚡ Power</div>
-                    </div>
-
-                    <button class="view-btn"
-                        onclick="showDetails(
-                        'Municipal Relief Hall',
-                        'Ukkadam',
-                        'No beds available',
-                        'Food, Water, Medical, Power',
-                        'Full'
-                        )">
-                        View Details
-                    </button>
-
-                </div>
+    <!-- TIRUCHIRAPPALLI -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Emergency Shelter</h3>
+            <p>Tiruchirappalli</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Srirangam, Tiruchirappalli</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>120 / 250</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:48%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
             </div>
+            <button class="view-btn" onclick="showDetails('Demo Emergency Shelter','Srirangam, Tiruchirappalli','130 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
 
-        </section>
+    <!-- SALEM -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Relief Centre</h3>
+            <p>Salem</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Fairlands, Salem</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>80 / 200</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:40%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
+            </div>
+            <button class="view-btn" onclick="showDetails('Demo Relief Centre','Fairlands, Salem','120 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
+
+    <!-- CUDDALORE -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Emergency Shelter</h3>
+            <p>Cuddalore</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Cuddalore Town</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>90 / 200</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:45%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
+            </div>
+            <button class="view-btn" onclick="showDetails('Demo Emergency Shelter','Cuddalore Town','110 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
+
+    <!-- VILLUPURAM -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Relief Centre</h3>
+            <p>Villupuram</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Villupuram Town</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>90 / 200</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:45%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
+            </div>
+            <button class="view-btn" onclick="showDetails('Demo Relief Centre','Villupuram Town','110 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
+
+    <!-- THANJAVUR -->
+    <div class="shelter-card" data-status="available">
+        <div class="shelter-header">
+            <h3>Demo Emergency Shelter</h3>
+            <p>Thanjavur</p>
+        </div>
+        <div class="shelter-body">
+            <div class="location">📍 Thanjavur Town</div>
+            <span class="status available">AVAILABLE</span>
+            <div class="capacity"><span>Capacity</span><strong>110 / 250</strong></div>
+            <div class="progress"><div class="progress-bar" style="width:44%"></div></div>
+            <div class="resources">
+                <div class="resource">💧 Water</div>
+                <div class="resource">🍚 Food</div>
+                <div class="resource">🩺 Medical</div>
+                <div class="resource">🚑 Ambulance</div>
+            </div>
+            <button class="view-btn" onclick="showDetails('Demo Emergency Shelter','Thanjavur Town','140 sample beds','Food, Water, Medical, Ambulance - Demo','Available - Demo')">View Details</button>
+        </div>
+    </div>
+
+</section>
+
 
 <!-- RELIEF RESOURCES -->
 <section class="relief-section">
