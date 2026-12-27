@@ -1045,15 +1045,20 @@ function getMyLocation() {
     });
 
 }
-
 // VICTIM GPS
-
 function getVictimLocation() {
 
-    getGPS((lat,lng) => {
+    getGPS((lat, lng) => {
 
         document.getElementById("victimLat").value = lat;
         document.getElementById("victimLng").value = lng;
+
+        map.setView([lat, lng], 15);
+
+        L.marker([lat, lng])
+            .addTo(map)
+            .bindPopup("Victim Current Location")
+            .openPopup();
 
         showMessage("Victim GPS location detected!");
 
