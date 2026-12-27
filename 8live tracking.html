@@ -1045,27 +1045,14 @@ function getMyLocation() {
     });
 
 }
-// VICTIM GPS
 function getVictimLocation() {
-
     getGPS((lat, lng) => {
-
-        document.getElementById("victimLat").value = lat;
-        document.getElementById("victimLng").value = lng;
-
-        map.setView([lat, lng], 15);
-
-        L.marker([lat, lng])
-            .addTo(map)
-            .bindPopup("Victim Current Location")
-            .openPopup();
+        document.getElementById("victimLat").value = lat.toFixed(6);
+        document.getElementById("victimLng").value = lng.toFixed(6);
 
         showMessage("Victim GPS location detected!");
-
     });
-
 }
-
 // TEAM GPS
 
 function getTeamLocation() {
