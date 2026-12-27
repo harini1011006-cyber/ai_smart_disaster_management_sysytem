@@ -218,7 +218,7 @@ label{font-weight:bold}
  <input type="url" id="apiUrl" placeholder="Enter Render Backend API URL">
  
  <button class="btn" onclick="saveSettings()">Save API URL</button>
- <button class="btn" onclick="loadData()">Test Connection</button>
+ <button class="btn" onclick="testConnection()">Test Connection</button>
  <br><br>
  <p id="settingMessage">Refresh interval: 5 seconds</p>
  <br>
@@ -361,7 +361,21 @@ function saveSettings(){
  document.getElementById("settingMessage").innerText="API URL saved.";
  loadData();
 }
+async function testConnection() {
+    const message = document.getElementById("settingMessage");
+    message.innerText = "Testing connection...";
 
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        message.innerText = "Connection Successful!";
+    } catch (error) {
+        message.innerText = "Connection Failed: " + error.message;
+    }
+}
 document.getElementById("reportForm").addEventListener("submit",function(e){
  e.preventDefault();
  const report={
