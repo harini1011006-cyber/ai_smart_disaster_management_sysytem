@@ -1055,6 +1055,16 @@ async function loadDisasterGraph() {
         }
 
         const days = result.data.last7Days;
+        const hasIncidents = days.some(day =>
+    (Number(day.sos) || 0) > 0 ||
+    (Number(day.alerts) || 0) > 0
+);
+
+if (!hasIncidents) {
+    graph.innerHTML = "";
+    status.textContent = "No incidents recorded in the last 7 days";
+    return;
+}
 
         graph.innerHTML = "";
         graph.style.cssText =
