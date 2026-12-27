@@ -696,7 +696,8 @@ app.get("/api/monitoring", async (req, res) => {
         }
 
         // Alternative weather API: wttr.in
-        const url = "https://wttr.in/Coimbatore?format=j1";
+        const location = String(req.query.location || "Coimbatore").trim();
+        const url = `https://wttr.in/${encodeURIComponent(location)}?format=j1`;
 
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
@@ -728,7 +729,7 @@ app.get("/api/monitoring", async (req, res) => {
             success: true,
             source: "wttr.in",
             data: {
-                location: "Coimbatore",
+                location,
                 liveStatus: "Monitoring",
                 temperature,
                 humidity: Number(current.humidity),
