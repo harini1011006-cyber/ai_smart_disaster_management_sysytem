@@ -894,8 +894,8 @@ function escapeHTML(value) {
 
 // UPDATE MAP
 
-function updateMap() {
 
+function updateMap() {
     victimMarkers.forEach(marker => map.removeLayer(marker));
     teamMarkers.forEach(marker => map.removeLayer(marker));
 
@@ -903,41 +903,59 @@ function updateMap() {
     teamMarkers = [];
 
     victims.forEach(v => {
+        const lat = Number(v.latitude);
+        const lng = Number(v.longitude);
 
-        const marker = L.marker(
-            [v.latitude,v.longitude],
-            {icon:victimIcon}
-        ).addTo(map);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
+            lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+
+        const marker = L.marker([lat, lng], {
+            icon: victimIcon
+        }).addTo(map);
 
         marker.bindPopup(`
-            <b>Victim: ${escapeHTML(v.name)}</b><br>
+            <b>🚨 Victim: ${escapeHTML(v.name)}</b><br>
             Status: ${escapeHTML(v.status)}<br>
-            Latitude: ${v.latitude}<br>
-            Longitude: ${v.longitude}
+            Latitude: ${lat}<br>
+            Longitude: ${lng}
         `);
 
         victimMarkers.push(marker);
-
     });
 
     teams.forEach(t => {
+        const lat = Number(t.latitude);
+        const lng = Number(t.longitude);
 
-        const marker = L.marker(
-            [t.latitude,t.longitude],
-            {icon:teamIcon}
-        ).addTo(map);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
+            lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+
+        const marker = L.marker([lat, lng], {
+            icon: teamIcon
+        }).addTo(map);
 
         marker.bindPopup(`
-            <b>${escapeHTML(t.name)}</b><br>
+            <b>🚑 Rescue Team: ${escapeHTML(t.name)}</b><br>
             Members: ${t.members}<br>
-            Status: ${escapeHTML(t.status)}
+            Status: ${escapeHTML(t.status)}<br>
+            Latitude: ${lat}<br>
+            Longitude: ${lng}
         `);
 
         teamMarkers.push(marker);
-
     });
 
+    const allMarkers = [...victimMarkers, ...teamMarkers];
+
+    if (allMarkers.length > 0) {
+        const bounds = L.featureGroup(allMarkers).getBounds();
+        map.fitBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: 13
+        });
+    }
 }
+
 
 // DROPDOWNS
 
