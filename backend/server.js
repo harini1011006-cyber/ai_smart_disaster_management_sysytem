@@ -686,19 +686,23 @@ app.post("/api/disaster/prediction", (req, res) => {
 
 // MODULE 4 - REAL-TIME DISASTER MONITORING
 // MODULE 4 - REAL-TIME DISASTER MONITORING
+// MODULE 4 - REAL-TIME DISASTER MONITORING
 app.get("/api/monitoring", async (req, res) => {
     try {
-        // Reuse cached data for 60 seconds
-        const cached = app.locals.monitoringWeatherCache;
+        // Location-based cache
+        const location = String(
+            req.query.location || "Coimbatore"
+        ).trim();
+
+        const cacheKey = location.toLowerCase();
+        const cached = app.locals.monitoringWeatherCache?.[cacheKey];
 
         if (cached && Date.now() - cached.time < 60000) {
             return res.json(cached.result);
         }
 
         // Alternative weather API: wttr.in
-        const location = String(req.query.location || "Coimbatore").trim();
         const url = `https://wttr.in/${encodeURIComponent(location)}?format=j1`;
-
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
 
@@ -739,11 +743,15 @@ app.get("/api/monitoring", async (req, res) => {
                 lastUpdated: new Date().toISOString()
             }
         };
+if (!app.locals.monitoringWeatherCache) {
+    app.locals.monitoringWeatherCache = {};
+}
 
-        app.locals.monitoringWeatherCache = {
-            time: Date.now(),
-            result
-        };
+app.locals.monitoringWeatherCache[cacheKey] = {
+    time: Date.now(),
+    result
+};
+        
 
         res.json(result);
 
