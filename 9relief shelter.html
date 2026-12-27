@@ -841,42 +841,27 @@ function showResource(resourceName) {
 
 
         /* FILTER */
-        function filterShelter() {
 
-            let filter =
-                document.getElementById("statusFilter").value;
+function filterShelter() {
 
-            let cards =
-                document.querySelectorAll(".shelter-card");
+    let filter =
+        document.getElementById("statusFilter").value;
 
-            cards.forEach(function(card) {
+    let cards =
+        document.querySelectorAll(".shelter-card");
 
-                let status =
-                    card.getAttribute("data-status");
+    cards.forEach(function(card) {
 
-                if (filter === "all" || status === filter) {
-                    card.style.display = "block";
-                } else {
-                    card.style.display = "none";
-                }
+        let status =
+            card.getAttribute("data-status");
 
-            });
+        if (filter === "all") {
+            card.style.display = "";
+        } else if (status === filter) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
         }
 
-
-        /* CLOSE MODAL WHEN CLICKING OUTSIDE */
-        window.onclick = function(event) {
-
-            let modal =
-                document.getElementById("detailsModal");
-
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-
-        };
-
-    </script>
-
-</body>
-</html>
+    });
+}
