@@ -608,7 +608,7 @@ await Prediction.findOneAndUpdate(
                     rainfall >= 20 ? "Heavy Rainfall" :
                     windSpeed >= 60 ? "Strong Winds" : "No major weather threat detected",
                 probability: riskScore,
-                location: "Coimbatore",
+                location: location,
                 rainfall,
                 temperature,
                 windSpeed,
