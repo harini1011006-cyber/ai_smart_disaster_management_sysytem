@@ -535,6 +535,7 @@ app.get("/api/disaster/prediction", async (req, res) => {
     try {
         const latitude = Number(req.query.latitude ?? 11.0168);
         const longitude = Number(req.query.longitude ?? 76.9558);
+        const location = req.query.location || "Coimbatore";
 
         const url =
             `https://api.open-meteo.com/v1/forecast` +
@@ -569,6 +570,13 @@ app.get("/api/disaster/prediction", async (req, res) => {
         const risk =
             riskScore >= 60 ? "High" :
             riskScore >= 30 ? "Medium" : "Low";
+           const predictedDisaster =
+    rainfall >= 20 ? "Heavy Rainfall" :
+    windSpeed >= 60 ? "Strong Winds" :
+    temperature >= 40 ? "Extreme Heat Risk" :
+    risk === "Medium" ? "Potential Weather Risk" :
+    risk === "High" ? "Severe Weather Risk" :
+    "No major weather threat detected"; 
             
 await Prediction.findOneAndUpdate(
     { location: location },
@@ -577,10 +585,7 @@ await Prediction.findOneAndUpdate(
         location: location,
         currentRisk: risk,
         riskScore: riskScore,
-        predictedDisaster:
-            rainfall >= 20 ? "Heavy Rainfall" :
-            windSpeed >= 60 ? "Strong Winds" :
-            "No major weather threat detected",
+       predictedDisaster: predictedDisaster,
         probability: riskScore,
         rainfall: rainfall,
         temperature: temperature,
@@ -604,9 +609,7 @@ await Prediction.findOneAndUpdate(
             data: {
                 currentRisk: risk,
                 riskScore,
-                predictedDisaster:
-                    rainfall >= 20 ? "Heavy Rainfall" :
-                    windSpeed >= 60 ? "Strong Winds" : "No major weather threat detected",
+                predictedDisaster: predictedDisaster,
                 probability: riskScore,
                 location: location,
                 rainfall,
