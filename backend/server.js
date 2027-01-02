@@ -476,6 +476,7 @@ app.get("/api/weather", async (req, res) => {
     try {
         const latitude = Number(req.query.latitude ?? 11.0168);
         const longitude = Number(req.query.longitude ?? 76.9558);
+        const location = req.query.location || "Coimbatore";
 
         if (
             !Number.isFinite(latitude) ||
