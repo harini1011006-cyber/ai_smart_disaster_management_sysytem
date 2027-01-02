@@ -333,14 +333,23 @@ async function loadPrediction(city) {
             throw new Error("Weather data unavailable");
         }
 
-        const d = result.data;
+const raw = result.data;
 
-        document.getElementById("rainfall").textContent =
-            d.rainfall + " mm";
-        document.getElementById("temperature").textContent =
-            d.temperature + " °C";
-        document.getElementById("wind").textContent =
-            d.windSpeed + " km/h";
+const d = {
+    rainfall: raw.rainfall ?? raw.precipitation,
+    temperature: raw.temperature ?? raw.temperature_2m,
+    windSpeed: raw.windSpeed ?? raw.wind_speed_10m,
+    currentRisk: raw.currentRisk,
+    predictedDisaster: raw.predictedDisaster,
+    recommendation: raw.recommendation
+};
+
+document.getElementById("rainfall").textContent =
+    (d.rainfall ?? "Unavailable") + (d.rainfall != null ? " mm" : "");
+document.getElementById("temperature").textContent =
+    (d.temperature ?? "Unavailable") + (d.temperature != null ? " °C" : "");
+document.getElementById("wind").textContent =
+    (d.windSpeed ?? "Unavailable") + (d.windSpeed != null ? " km/h" : "");
 
         document.getElementById("water").textContent =
             "Data unavailable";
