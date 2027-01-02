@@ -580,6 +580,9 @@ app.get("/api/weather", async (req, res) => {
     }
 });
 
+// =====================================================
+// 3. DISASTER DETECTION & PREDICTION — MongoDB data
+//======================================================
 app.get("/api/disaster/prediction", async (req, res) => {
     try {
         const locations = [
