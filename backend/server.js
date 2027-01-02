@@ -571,10 +571,10 @@ app.get("/api/disaster/prediction", async (req, res) => {
             riskScore >= 30 ? "Medium" : "Low";
             
 await Prediction.findOneAndUpdate(
-    { location: "Coimbatore" },
+    { location: location },
     {
         source: "Open-Meteo",
-        location: "Coimbatore",
+        location: location,
         currentRisk: risk,
         riskScore: riskScore,
         predictedDisaster:
