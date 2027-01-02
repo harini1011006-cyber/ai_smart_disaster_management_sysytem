@@ -471,167 +471,115 @@ app.get("/api/dashboard", async (req, res) => {
     }
 });
 
- // WEATHER API — Open-Meteo
+ // WEATHER API — Open-Meteo (15 locations)
+const weatherLocations = [
+    { name: "Coimbatore", latitude: 11.0168, longitude: 76.9558 },
+    { name: "Chennai", latitude: 13.0827, longitude: 80.2707 },
+    { name: "Madurai", latitude: 9.9252, longitude: 78.1198 },
+    { name: "Tiruchirappalli", latitude: 10.7905, longitude: 78.7047 },
+    { name: "Salem", latitude: 11.6643, longitude: 78.1460 },
+    { name: "Tirunelveli", latitude: 8.7139, longitude: 77.7567 },
+    { name: "Erode", latitude: 11.3410, longitude: 77.7172 },
+    { name: "Vellore", latitude: 12.9165, longitude: 79.1325 },
+    { name: "Thanjavur", latitude: 10.7870, longitude: 79.1378 },
+    { name: "Dindigul", latitude: 10.3673, longitude: 77.9803 },
+    { name: "Thoothukudi", latitude: 8.7642, longitude: 78.1348 },
+    { name: "Karur", latitude: 10.9601, longitude: 78.0766 },
+    { name: "Tiruppur", latitude: 11.1085, longitude: 77.3411 },
+    { name: "Cuddalore", latitude: 11.7480, longitude: 79.7714 },
+    { name: "Kanyakumari", latitude: 8.0883, longitude: 77.5385 }
+];
+
 app.get("/api/weather", async (req, res) => {
     try {
-        const latitude = Number(req.query.latitude ?? 11.0168);
-        const longitude = Number(req.query.longitude ?? 76.9558);
-        const location = req.query.location || "Coimbatore";
+        const requestedLocation = req.query.location;
 
-        if (
-            !Number.isFinite(latitude) ||
-            !Number.isFinite(longitude) ||
-            latitude < -90 || latitude > 90 ||
-            longitude < -180 || longitude > 180
-        ) {
-            return res.status(400).json({
+        // No location specified: return weather for all 15 cities
+        if (!requestedLocation) {
+            const results = await Promise.all(
+                weatherLocations.map(async (place) => {
+                    try {
+                        const url =
+                            `https://api.open-meteo.com/v1/forecast` +
+                            `?latitude=${place.latitude}` +
+                            `&longitude=${place.longitude}` +
+                            `&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m` +
+                            `&timezone=Asia%2FKolkata`;
+
+                        const response = await fetch(url);
+                        if (!response.ok) {
+                            throw new Error(`Weather API HTTP ${response.status}`);
+                        }
+
+                        const weather = await response.json();
+
+                        return {
+                            location: place.name,
+                            success: true,
+                            source: "Open-Meteo",
+                            data: weather.current
+                        };
+                    } catch (error) {
+                        return {
+                            location: place.name,
+                            success: false,
+                            source: "Open-Meteo",
+                            message: "Weather data unavailable"
+                        };
+                    }
+                })
+            );
+
+            return res.json({
+                success: true,
+                count: results.length,
+                source: "Open-Meteo",
+                data: results
+            });
+        }
+
+        // Return weather for one requested city
+        const place = weatherLocations.find(
+            city => city.name.toLowerCase() === requestedLocation.toLowerCase()
+        );
+
+        if (!place) {
+            return res.status(404).json({
                 success: false,
-                message: "Invalid latitude or longitude"
+                message: "Location not found",
+                availableLocations: weatherLocations.map(city => city.name)
             });
         }
 
         const url =
             `https://api.open-meteo.com/v1/forecast` +
-            `?latitude=${latitude}` +
-            `&longitude=${longitude}` +
+            `?latitude=${place.latitude}` +
+            `&longitude=${place.longitude}` +
             `&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m` +
             `&timezone=Asia%2FKolkata`;
 
         const response = await fetch(url);
-
-if (!response.ok) {
-    const details = await response.text();
-    console.error("Open-Meteo Error:", response.status, details);
-    throw new Error(`Weather API HTTP ${response.status}`);
-}
+        if (!response.ok) {
+            throw new Error(`Weather API HTTP ${response.status}`);
+        }
 
         const weather = await response.json();
 
-        res.json({
+        return res.json({
             success: true,
             source: "Open-Meteo",
-            location: {
-                latitude: weather.latitude,
-                longitude: weather.longitude
-            },
+            location: place.name,
             data: weather.current
         });
     } catch (error) {
-        res.status(502).json({
+        return res.status(502).json({
             success: false,
             message: "Unable to fetch weather data",
             error: error.message
         });
     }
 });
-// =====================================================
-// 3. DISASTER DETECTION & PREDICTION
-// API: GET /api/disaster/prediction
-// API: POST /api/disaster/prediction
-// =====================================================
 
-
-app.get("/api/disaster/prediction", async (req, res) => {
-    try {
-        const latitude = Number(req.query.latitude ?? 11.0168);
-        const longitude = Number(req.query.longitude ?? 76.9558);
-        const location = req.query.location || "Coimbatore";
-
-        const url =
-            `https://api.open-meteo.com/v1/forecast` +
-            `?latitude=${latitude}` +
-            `&longitude=${longitude}` +
-            `&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m` +
-            `&daily=precipitation_sum` +
-            `&timezone=Asia%2FKolkata`;
-
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error("Weather service unavailable");
-        }
-
-        const weather = await response.json();
-        const current = weather.current;
-        const rainfall = Number(current.precipitation) || 0;
-        const temperature = Number(current.temperature_2m) || 0;
-        const windSpeed = Number(current.wind_speed_10m) || 0;
-
-        let riskScore = 0;
-
-        if (rainfall >= 20) riskScore += 30;
-        else if (rainfall >= 5) riskScore += 15;
-
-        if (windSpeed >= 60) riskScore += 25;
-        else if (windSpeed >= 30) riskScore += 10;
-
-        if (temperature >= 40) riskScore += 10;
-
-        const risk =
-            riskScore >= 60 ? "High" :
-            riskScore >= 30 ? "Medium" : "Low";
-           const predictedDisaster =
-    rainfall >= 20 ? "Heavy Rainfall" :
-    windSpeed >= 60 ? "Strong Winds" :
-    temperature >= 40 ? "Extreme Heat Risk" :
-    risk === "Medium" ? "Potential Weather Risk" :
-    risk === "High" ? "Severe Weather Risk" :
-    "No major weather threat detected"; 
-            
-await Prediction.findOneAndUpdate(
-    { location: location },
-    {
-        source: "Open-Meteo",
-        location: location,
-        currentRisk: risk,
-        riskScore: riskScore,
-       predictedDisaster: predictedDisaster,
-        probability: riskScore,
-        rainfall: rainfall,
-        temperature: temperature,
-        windSpeed: windSpeed,
-        recommendation:
-            risk === "High"
-                ? "Follow official weather alerts and safety instructions."
-                : risk === "Medium"
-                ? "Monitor weather conditions and stay alert."
-                : "Continue monitoring weather conditions.",
-        createdAt: new Date()
-    },
-    { upsert: true, new: true }
-);
-
-
-
-        res.json({
-            success: true,
-            source: "Open-Meteo",
-            data: {
-                currentRisk: risk,
-                riskScore,
-                predictedDisaster: predictedDisaster,
-                probability: riskScore,
-                location: location,
-                rainfall,
-                temperature,
-                windSpeed,
-                recommendation:
-                    risk === "High"
-                        ? "Follow official weather alerts and safety instructions."
-                        : risk === "Medium"
-                        ? "Monitor weather conditions and stay alert."
-                        : "Continue monitoring weather conditions."
-            }
-        });
-    } catch (error) {
-        res.status(502).json({
-            success: false,
-            message: "Unable to generate prediction",
-            error: error.message
-        });
-    }
-});
-   
 
 app.post("/api/disaster/prediction", (req, res) => {
     const {
