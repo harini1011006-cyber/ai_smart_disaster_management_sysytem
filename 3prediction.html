@@ -333,7 +333,15 @@ async function loadPrediction(city) {
             throw new Error("Weather data unavailable");
         }
 
-const raw = result.data;
+const raw = Array.isArray(result.data)
+    ? result.data.find(item =>
+        item.location.toLowerCase() === city.toLowerCase()
+      )
+    : result.data;
+
+if (!raw) {
+    throw new Error("Selected city data unavailable");
+}
 
 const d = {
     rainfall: raw.rainfall ?? raw.precipitation,
