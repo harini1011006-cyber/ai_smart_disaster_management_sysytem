@@ -194,13 +194,31 @@ footer {
 
     <div class="location">
         <h2>📍 Current Location</h2>
-        <p id="location">Cuddalore, Tamil Nadu</p>
+        <label for="citySelect"><b>Select Location:</b></label>
+<select id="citySelect" onchange="loadPrediction(this.value)">
+    <option value="Chennai">Chennai</option>
+    <option value="Coimbatore">Coimbatore</option>
+    <option value="Cuddalore" selected>Cuddalore</option>
+    <option value="Madurai">Madurai</option>
+    <option value="Tiruchirappalli">Tiruchirappalli</option>
+    <option value="Salem">Salem</option>
+    <option value="Erode">Erode</option>
+    <option value="Thoothukudi">Thoothukudi</option>
+    <option value="Tirunelveli">Tirunelveli</option>
+    <option value="Vellore">Vellore</option>
+    <option value="Thanjavur">Thanjavur</option>
+    <option value="Dindigul">Dindigul</option>
+    <option value="Kanniyakumari">Kanniyakumari</option>
+    <option value="Tiruppur">Tiruppur</option>
+    <option value="Nagapattinam">Nagapattinam</option>
+</select>
+<p id="location">Cuddalore, Tamil Nadu</p>
         <p><b>Live Time:</b> <span id="time"></span></p>
     </div>
 
     <div class="cards">
 
-        <div class="card" onclick="changeValue('rainfall')">
+        <div class="card" >
             <h3>🌧️ Rainfall</h3>
             <h2 id="rainfall">86 mm</h2>
         </div>
@@ -274,115 +292,93 @@ const data = {
     fire: 0
 };
 
-const values = {
-    rainfall: [10, 35, 60, 86, 120],
-    temperature: [20, 25, 27, 32, 40],
-    wind: [10, 25, 40, 60, 100],
-    water: [20, 40, 60, 85, 95],
-    earthquake: [0, 1, 2],
-    fire: [0, 1, 2]
+const cities = {
+    "Chennai": { latitude: 13.0827, longitude: 80.2707 },
+    "Coimbatore": { latitude: 11.0168, longitude: 76.9558 },
+    "Cuddalore": { latitude: 11.7480, longitude: 79.7714 },
+    "Madurai": { latitude: 9.9252, longitude: 78.1198 },
+    "Tiruchirappalli": { latitude: 10.7905, longitude: 78.7047 },
+    "Salem": { latitude: 11.6643, longitude: 78.1460 },
+    "Erode": { latitude: 11.3410, longitude: 77.7172 },
+    "Thoothukudi": { latitude: 8.7642, longitude: 78.1348 },
+    "Tirunelveli": { latitude: 8.7139, longitude: 77.7567 },
+    "Vellore": { latitude: 12.9165, longitude: 79.1325 },
+    "Thanjavur": { latitude: 10.7870, longitude: 79.1378 },
+    "Dindigul": { latitude: 10.3673, longitude: 77.9803 },
+    "Kanniyakumari": { latitude: 8.0883, longitude: 77.5385 },
+    "Tiruppur": { latitude: 11.1085, longitude: 77.3411 },
+    "Nagapattinam": { latitude: 10.7672, longitude: 79.8449 }
 };
 
-function changeValue(type) {
-    const list = values[type];
-    const currentIndex = list.indexOf(data[type]);
-    data[type] = list[(currentIndex + 1) % list.length];
+async function loadPrediction(city) {
+    const place = cities[city];
+    if (!place) return;
 
-    if (type === "rainfall") {
+    document.getElementById("alertMessage").textContent =
+        "Loading live weather data...";
+    document.getElementById("alertSub").textContent = "";
+
+    try {
+        const url = new URL(
+            "https://ai-smart-disaster-management-sysytem.onrender.com/api/disaster/prediction"
+        );
+        url.searchParams.set("latitude", place.latitude);
+        url.searchParams.set("longitude", place.longitude);
+        url.searchParams.set("location", city);
+
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !result.data) {
+            throw new Error("Weather data unavailable");
+        }
+
+        const d = result.data;
+
         document.getElementById("rainfall").textContent =
-            data.rainfall + " mm";
-    }
-
-    if (type === "temperature") {
+            d.rainfall + " mm";
         document.getElementById("temperature").textContent =
-            data.temperature + " °C";
-    }
-
-    if (type === "wind") {
+            d.temperature + " °C";
         document.getElementById("wind").textContent =
-            data.wind + " km/h";
-    }
+            d.windSpeed + " km/h";
 
-    if (type === "water") {
         document.getElementById("water").textContent =
-            data.water + " %";
-    }
-
-    if (type === "earthquake") {
+            "Data unavailable";
         document.getElementById("earthquake").textContent =
-            ["Normal", "Moderate", "High"][data.earthquake];
-    }
-
-    if (type === "fire") {
+            "Data unavailable";
         document.getElementById("fire").textContent =
-            ["Low", "Medium", "High"][data.fire];
-    }
+            "Data unavailable";
 
-    updateRisk();
+        document.getElementById("riskText").textContent =
+            d.currentRisk || "Unavailable";
+
+        document.getElementById("alertMessage").textContent =
+            d.predictedDisaster || "Forecast unavailable";
+        document.getElementById("alertSub").textContent =
+            "Location: " + city + " | Source: " + result.source;
+
+        document.getElementById("action").textContent =
+            d.recommendation || "Check official local alerts.";
+
+        document.getElementById("alertTitle").textContent =
+            "Weather Risk: " + (d.currentRisk || "Unavailable");
+
+    } catch (error) {
+        document.getElementById("alertMessage").textContent =
+            "Live data unavailable";
+        document.getElementById("alertSub").textContent =
+            "Please try again later. No demo data is shown.";
+        ["rainfall", "temperature", "wind", "water", "earthquake", "fire"]
+            .forEach(id => {
+                document.getElementById(id).textContent = "Unavailable";
+            });
+        document.getElementById("riskText").textContent =
+            "Unavailable";
+        document.getElementById("action").textContent =
+            "Check official emergency alerts.";
+    }
 }
 
-function updateRisk() {
-    let score = 0;
-
-    if (data.rainfall >= 100) score += 2;
-    else if (data.rainfall >= 60) score += 1;
-
-    if (data.temperature >= 38) score += 2;
-    else if (data.temperature >= 32) score += 1;
-
-    if (data.wind >= 80) score += 2;
-    else if (data.wind >= 50) score += 1;
-
-    if (data.water >= 90) score += 2;
-    else if (data.water >= 75) score += 1;
-
-    if (data.earthquake === 2) score += 3;
-    else if (data.earthquake === 1) score += 1;
-
-    if (data.fire === 2) score += 2;
-    else if (data.fire === 1) score += 1;
-
-    let level, color, message, sub, action;
-
-    if (score >= 6) {
-        level = "HIGH RISK";
-        color = "red";
-        message = "HIGH DISASTER RISK DETECTED";
-        sub = "Immediate emergency response is required.";
-        action = "Follow official emergency instructions, move away from danger zones and alert local emergency services.";
-    } else if (score >= 3) {
-        level = "MODERATE RISK";
-        color = "orange";
-        message = "MODERATE DISASTER RISK DETECTED";
-        sub = "Stay alert and prepare for possible emergencies.";
-        action = "Monitor official weather alerts, prepare emergency supplies and identify a safe shelter.";
-    } else {
-        level = "LOW RISK";
-        color = "green";
-        message = "LOW DISASTER RISK";
-        sub = "Conditions are within the demo's low-risk range.";
-        action = "Continue monitoring conditions and follow local authority guidance.";
-    }
-
-    const alert = document.getElementById("alert");
-    alert.className = "alert " + color;
-
-    document.getElementById("alertTitle").textContent =
-        color === "red" ? "🚨 RED ALERT" :
-        color === "orange" ? "⚠️ ORANGE ALERT" :
-        "✅ GREEN ALERT";
-
-    document.getElementById("alertMessage").textContent = message;
-    document.getElementById("alertSub").textContent = sub;
-
-    const riskText = document.getElementById("riskText");
-    riskText.textContent = level;
-    riskText.style.color =
-        color === "red" ? "#d90000" :
-        color === "orange" ? "#ed8500" : "#168b45";
-
-    document.getElementById("action").textContent = action;
-}
 
 function updateTime() {
     document.getElementById("time").textContent =
@@ -391,7 +387,8 @@ function updateTime() {
 
 updateTime();
 setInterval(updateTime, 1000);
-updateRisk();
+loadPrediction(document.getElementById("citySelect").value);
+
 </script>
 
 </body>
